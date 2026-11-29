@@ -379,4 +379,77 @@ html {
     color: white;
 }
 
+.recommendation-section {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+    text-align: center;
+    background: linear-gradient(135deg, #ede9fe, #fdf2f8);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.recommendation-section p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.recommendation-section label {
+    display: block;
+    font-weight: bold;
+    margin: 20px 0 10px;
+    color: #312e81;
+}
+
+#interest {
+    width: 100%;
+    max-width: 400px;
+    padding: 14px;
+    border: 2px solid #c4b5fd;
+    border-radius: 10px;
+    font-size: 16px;
+    background: white;
+}
+
+.recommend-btn {
+    display: block;
+    max-width: 400px;
+    margin: 15px auto;
+}
+
+.recommended-event {
+    background: white;
+    border-left: 5px solid #7c3aed;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.recommended-event h3 {
+    color: #4338ca;
+    margin-top: 10px;
+}
+
+.recommended-event button {
+    max-width: 250px;
+}
+
+.match-label {
+    color: #047857;
+    background: #d1fae5;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .recommendation-section {
+        margin: 20px 10px;
+        padding: 20px;
+    }
+}
+
+
 
