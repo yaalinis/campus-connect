@@ -15,6 +15,7 @@
         <div>
             <a href="#home">Home</a>
             <a href="#events">Events</a>
+            <a href="#saved">My Events</a>
             <a href="#about">About</a>
         </div>
     </nav>
@@ -45,68 +46,129 @@
 
     <main class="event-grid">
 
+        <!-- AI Hackathon -->
+
         <div class="event" data-category="technical">
             <div class="event-banner technical">💻</div>
             <span class="category">Technical</span>
-            <p class="deadline">⏳ Register before: 8 December 2026</p>
+
             <h3>AI Hackathon</h3>
             <p>📅 Date: 10 December 2026</p>
             <p>🕒 Time: 10:00 AM</p>
             <p>📍 Venue: Computer Lab</p>
+
+            <p class="deadline">
+                ⏳ Register before: 8 December 2026
+            </p>
+
             <button onclick="registerEvent('AI Hackathon')">
                 Register Now
             </button>
+
+            <button class="save-btn"
+                    onclick="saveEvent('AI Hackathon', this)">
+                ♡ Save Event
+            </button>
         </div>
+
+        <!-- Cultural Fest -->
 
         <div class="event" data-category="cultural">
             <div class="event-banner cultural">🎭</div>
             <span class="category">Cultural</span>
-            <p class="deadline">⏳ Register before: 13 December 2026</p>
+
             <h3>Cultural Fest</h3>
             <p>📅 Date: 15 December 2026</p>
             <p>🕒 Time: 9:00 AM</p>
             <p>📍 Venue: Auditorium</p>
+
+            <p class="deadline">
+                ⏳ Register before: 13 December 2026
+            </p>
+
             <button onclick="registerEvent('Cultural Fest')">
                 Register Now
             </button>
+
+            <button class="save-btn"
+                    onclick="saveEvent('Cultural Fest', this)">
+                ♡ Save Event
+            </button>
         </div>
+
+        <!-- Python Programming Workshop -->
 
         <div class="event" data-category="workshop">
             <div class="event-banner workshop">🐍</div>
             <span class="category">Workshop</span>
-            <p class="deadline">⏳ Register before: 19 December 2026</p>
+
             <h3>Python Programming Workshop</h3>
             <p>📅 Date: 21 December 2026</p>
             <p>🕒 Time: 11:00 AM</p>
             <p>📍 Venue: Seminar Hall</p>
-            <button onclick="registerEvent('Python Workshop')">
+
+            <p class="deadline">
+                ⏳ Register before: 19 December 2026
+            </p>
+
+            <button onclick="registerEvent('Python Programming Workshop')">
                 Register Now
             </button>
+
+            <button class="save-btn"
+                    onclick="saveEvent('Python Programming Workshop', this)">
+                ♡ Save Event
+            </button>
         </div>
+
+        <!-- Intercollege Sports Meet -->
 
         <div class="event" data-category="sports">
             <div class="event-banner sports">🏆</div>
             <span class="category">Sports</span>
-            <p class="deadline">⏳ Register before: 21 December 2026</p>
+
             <h3>Intercollege Sports Meet</h3>
             <p>📅 Date: 23 December 2026</p>
             <p>🕒 Time: 8:00 AM</p>
             <p>📍 Venue: College Ground</p>
-            <button onclick="registerEvent('Sports Meet')">
+
+            <p class="deadline">
+                ⏳ Register before: 21 December 2026
+            </p>
+
+            <button onclick="registerEvent('Intercollege Sports Meet')">
                 Register Now
+            </button>
+
+            <button class="save-btn"
+                    onclick="saveEvent('Intercollege Sports Meet', this)">
+                ♡ Save Event
             </button>
         </div>
 
     </main>
 
-    <p id="no-results" hidden>No matching events found.</p>
+    <p id="no-results" hidden>
+        No matching events found.
+    </p>
+
+    <!-- My Saved Events Section -->
+
+    <section class="saved-section" id="saved">
+        <h2>♡ My Saved Events</h2>
+        <ul id="saved-list"></ul>
+    </section>
+
+    <!-- About Section -->
 
     <section class="about" id="about">
         <h2>About CampusConnect</h2>
-        <p>CampusConnect is a centralized platform
-           that helps students discover and register
-           for college events, workshops, competitions
-           and other campus opportunities.</p>
+        <p>
+            CampusConnect is a centralized platform
+            that helps students discover and register
+            for college events, workshops, competitions
+            and other campus opportunities.
+        </p>
     </section>
 
     <footer>
