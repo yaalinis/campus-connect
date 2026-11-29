@@ -36,6 +36,7 @@ function registerEvent(eventName) {
     window.open("https://docs.google.com/forms/d/e/1FAIpQLSfnsJn191r2zaxMLzRdV6iX9tbJ7ZtkdzF_BIzZYJAZA1XYiA/viewform?usp=dialog", "_blank");
 }
 
+
 let savedEvents = JSON.parse(
     localStorage.getItem("savedEvents") || "[]"
 );
@@ -60,43 +61,40 @@ function saveEvent(eventName, button) {
 
 function displaySavedEvents() {
 
-    let list = document.getElementById("saved-list");
+    const list = document.getElementById("saved-list");
 
-    list.innerHTML = "";
+    if (list) {
+        list.innerHTML = "";
 
-    if (savedEvents.length === 0) {
-        let item = document.createElement("li");
-        item.textContent = "No saved events yet.";
-        list.appendChild(item);
+        if (savedEvents.length === 0) {
+            list.innerHTML = "<li>No saved events yet.</li>";
+        }
+
+        savedEvents.forEach(function(name) {
+            const item = document.createElement("li");
+            item.textContent = name;
+            list.appendChild(item);
+        });
     }
 
-    savedEvents.forEach(function(name) {
-        let item = document.createElement("li");
-        item.textContent = name;
-        list.appendChild(item);
-    });
+    document.querySelectorAll(".event").forEach(function(event) {
 
-    document.querySelectorAll(".event").forEach(
-        function(event) {
+        const name = event.querySelector("h3").textContent.trim();
+        const button = event.querySelector(".save-btn");
 
-            let name = event.querySelector("h3")
-                            .textContent.trim();
+        if (button) {
+            const isSaved = savedEvents.includes(name);
 
-            let button = event.querySelector(".save-btn");
+            button.textContent = isSaved
+                ? "♥ Saved — Remove"
+                : "♡ Save Event";
 
-            if (button) {
-                let isSaved = savedEvents.includes(name);
-
-                button.textContent = isSaved
-                    ? "♥ Saved — Remove"
-                    : "♡ Save Event";
-
-                button.classList.toggle("active", isSaved);
-            }
+            button.classList.toggle("active", isSaved);
         }
-    );
+    });
 }
 
-displaySavedEvents();
-
-
+document.addEventListener(
+    "DOMContentLoaded",
+    displaySavedEvents
+);
