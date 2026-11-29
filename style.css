@@ -117,3 +117,119 @@ footer {
         font-size: 32px;
     }
 }
+
+html {
+    scroll-behavior: smooth;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 5%;
+    background: white;
+}
+
+.navbar h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #312e81;
+    font-weight: bold;
+    margin-right: 18px;
+}
+
+.navbar a:hover {
+    color: #9333ea;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+}
+
+.filters input,
+.filters select {
+    padding: 14px;
+    border: 2px solid #ddd6fe;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(270px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+.event-grid .event {
+    width: 100%;
+    margin: 0;
+}
+
+.event-banner {
+    height: 150px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.technical {
+    background: linear-gradient(135deg, #312e81, #6366f1);
+}
+
+.cultural {
+    background: linear-gradient(135deg, #be185d, #f472b6);
+}
+
+.workshop {
+    background: linear-gradient(135deg, #0369a1, #38bdf8);
+}
+
+.sports {
+    background: linear-gradient(135deg, #047857, #34d399);
+}
+
+.category {
+    background: #ede9fe;
+    color: #6d28d9;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.about {
+    background: #ede9fe;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 30px;
+}
+
+#no-results {
+    text-align: center;
+    color: #64748b;
+}
+
+@media (max-width: 600px) {
+    .event-grid {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+}
+
