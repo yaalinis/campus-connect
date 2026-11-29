@@ -3,9 +3,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>CampusConnect</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header>
@@ -18,21 +22,79 @@
     <p>Discover all upcoming college events,
        workshops and competitions in one place.</p>
 
+    <div style="text-align:center; padding:20px;">
+
+        <input type="text"
+               id="search"
+               placeholder="Search events..."
+               oninput="searchEvents()"
+               style="padding:12px; width:80%;
+               max-width:350px; border:1px solid #ccc;
+               border-radius:8px;">
+
+    </div>
+
     <h2>Upcoming Events</h2>
 
     <div class="event">
         <h3>AI Hackathon</h3>
+        <p>Category: Technical</p>
         <p>Date: 10 December 2026</p>
+        <p>Time: 10:00 AM</p>
         <p>Venue: Computer Lab</p>
-        <button>Register</button>
+
+        <button onclick="registerEvent('AI Hackathon')">
+            Register
+        </button>
     </div>
 
     <div class="event">
         <h3>Cultural Fest</h3>
+        <p>Category: Cultural</p>
         <p>Date: 15 December 2026</p>
+        <p>Time: 9:00 AM</p>
         <p>Venue: Auditorium</p>
-        <button>Register</button>
+
+        <button onclick="registerEvent('Cultural Fest')">
+            Register
+        </button>
     </div>
+
+    <div class="event">
+        <h3>Python Programming Workshop</h3>
+        <p>Category: Technical Workshop</p>
+        <p>Date: 21 December 2026</p>
+        <p>Time: 11:00 AM</p>
+        <p>Venue: Seminar Hall</p>
+
+        <button onclick="registerEvent('Python Workshop')">
+            Register
+        </button>
+    </div>
+
+    <div class="event">
+        <h3>Intercollege Sports Meet</h3>
+        <p>Category: Sports</p>
+        <p>Date: 23 December 2026</p>
+        <p>Time: 8:00 AM</p>
+        <p>Venue: College Ground</p>
+
+        <button onclick="registerEvent('Sports Meet')">
+            Register
+        </button>
+    </div>
+
+    <footer style="text-align:center;
+            background:#312e81;
+            color:white;
+            padding:20px;">
+
+        <p>CampusConnect | College Event Information Hub</p>
+        <p>Designed by Yaalini S.</p>
+
+    </footer>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
