@@ -1,45 +1,66 @@
 
+// Search and category filtering
+
 function searchEvents() {
-    let input = document.getElementById("search")
-                        .value.toLowerCase();
+    const input = document.getElementById("search")
+                          .value.toLowerCase().trim();
 
-    let category = document.getElementById("category")
-                           .value;
+    const category = document.getElementById("category").value;
+    const events = document.querySelectorAll(".event");
 
-    let events = document.querySelectorAll(".event");
     let count = 0;
 
     events.forEach(function(event) {
+        const text = event.textContent.toLowerCase();
 
-        let text = event.textContent.toLowerCase();
-        let eventCategory = event.dataset.category;
+        const matchesSearch = text.includes(input);
 
-        let matchesSearch = text.includes(input);
-
-        let matchesCategory =
+        const matchesCategory =
             category === "all" ||
-            category === eventCategory;
+            category === event.dataset.category;
 
-        if (matchesSearch && matchesCategory) {
-            event.style.display = "block";
+        const visible = matchesSearch && matchesCategory;
+
+        event.style.display = visible ? "block" : "none";
+
+        if (visible) {
             count++;
-        } else {
-            event.style.display = "none";
         }
     });
 
-    document.getElementById("no-results").hidden =
-        count !== 0;
+    document.getElementById("no-results").hidden = count !== 0;
 }
+
+
+// Google Forms registration
 
 function registerEvent(eventName) {
-    window.open("https://docs.google.com/forms/d/e/1FAIpQLSfnsJn191r2zaxMLzRdV6iX9tbJ7ZtkdzF_BIzZYJAZA1XYiA/viewform?usp=dialog", "_blank");
+    window.open(
+        "https://docs.google.com/forms/d/e/1FAIpQLSfnsJn191r2zaxMLzRdV6iX9tbJ7ZtkdzF_BIzZYJAZA1XYiA/viewform?usp=dialog",
+        "_blank",
+        "noopener"
+    );
 }
 
 
-let savedEvents = JSON.parse(
-    localStorage.getItem("savedEvents") || "[]"
-);
+// Load saved events safely
+
+let savedEvents = [];
+
+try {
+    const stored = JSON.parse(
+        localStorage.getItem("savedEvents") || "[]"
+    );
+
+    if (Array.isArray(stored)) {
+        savedEvents = stored;
+    }
+} catch (error) {
+    savedEvents = [];
+}
+
+
+// Save or remove an event
 
 function saveEvent(eventName, button) {
 
@@ -51,13 +72,20 @@ function saveEvent(eventName, button) {
         savedEvents.push(eventName);
     }
 
-    localStorage.setItem(
-        "savedEvents",
-        JSON.stringify(savedEvents)
-    );
+    try {
+        localStorage.setItem(
+            "savedEvents",
+            JSON.stringify(savedEvents)
+        );
+    } catch (error) {
+        console.error("Storage unavailable:", error);
+    }
 
     displaySavedEvents();
 }
+
+
+// Display saved events
 
 function displaySavedEvents() {
 
@@ -67,11 +95,15 @@ function displaySavedEvents() {
         list.innerHTML = "";
 
         if (savedEvents.length === 0) {
-            list.innerHTML = "<li>No saved events yet.</li>";
+            const item = document.createElement("li");
+
+            item.textContent = "No saved events yet.";
+            list.appendChild(item);
         }
 
         savedEvents.forEach(function(name) {
             const item = document.createElement("li");
+
             item.textContent = name;
             list.appendChild(item);
         });
@@ -79,10 +111,12 @@ function displaySavedEvents() {
 
     document.querySelectorAll(".event").forEach(function(event) {
 
-        const name = event.querySelector("h3").textContent.trim();
+        const heading = event.querySelector("h3");
         const button = event.querySelector(".save-btn");
 
-        if (button) {
+        if (heading && button) {
+
+            const name = heading.textContent.trim();
             const isSaved = savedEvents.includes(name);
 
             button.textContent = isSaved
@@ -94,7 +128,14 @@ function displaySavedEvents() {
     });
 }
 
-document.addEventListener(
-    "DOMContentLoaded",
-    displaySavedEvents
-);
+
+// Initialize when the website loads
+
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        displaySavedEvents
+    );
+} else {
+    displaySavedEvents();
+}
