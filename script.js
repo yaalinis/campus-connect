@@ -272,3 +272,44 @@ function changeMonth(direction) {
 
 renderCalendar();
 
+// Add event to Google Calendar
+
+function addToCalendar(eventName) {
+
+    const event = calendarEvents.find(
+        e => e.name === eventName
+    );
+
+    if (!event) {
+        alert("Event not found.");
+        return;
+    }
+
+    const url =
+        "https://calendar.google.com/calendar/render" +
+        "?action=TEMPLATE" +
+        "&text=" + encodeURIComponent(event.name) +
+        "&dates=" + event.date.replace(/-/g, "") +
+        "/" + nextCalendarDate(event.date) +
+        "&details=" + encodeURIComponent(
+            "Start time: " + event.time +
+            " IST\nCollege event via CampusConnect"
+        ) +
+        "&location=" + encodeURIComponent(event.venue) +
+        "&ctz=Asia%2FKolkata";
+
+    window.open(url, "_blank", "noopener");
+}
+
+function nextCalendarDate(date) {
+
+    const day = new Date(date + "T00:00:00Z");
+
+    day.setUTCDate(day.getUTCDate() + 1);
+
+    return day.toISOString()
+              .slice(0, 10)
+              .replace(/-/g, "");
+}
+
+
