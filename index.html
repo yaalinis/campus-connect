@@ -15,6 +15,7 @@
         <div>
             <a href="#home">Home</a>
             <a href="#events">Events</a>
+            <a href="#calendar">Calendar</a>
             <a href="#saved">My Events</a>
             <a href="#about">About</a>
         </div>
@@ -152,6 +153,37 @@
         No matching events found.
     </p>
 
+    <!-- Interactive Event Calendar -->
+
+    <section class="calendar-section" id="calendar">
+
+        <h2>📅 Event Calendar</h2>
+
+        <div class="calendar-header">
+
+            <button onclick="changeMonth(-1)"
+                    aria-label="Previous month">
+                ❮
+            </button>
+
+            <h3 id="month-year"></h3>
+
+            <button onclick="changeMonth(1)"
+                    aria-label="Next month">
+                ❯
+            </button>
+
+        </div>
+
+        <div class="calendar-grid" id="calendar-grid">
+        </div>
+
+        <div id="calendar-details">
+            Select a highlighted date to view event details.
+        </div>
+
+    </section>
+
     <!-- My Saved Events Section -->
 
     <section class="saved-section" id="saved">
@@ -176,7 +208,7 @@
         <p>Designed and Developed by Yaalini S.</p>
     </footer>
 
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
 
 </body>
 </html>
