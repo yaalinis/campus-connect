@@ -240,4 +240,38 @@ html {
     font-size: 14px;
     font-weight: bold;
 }
+.event .save-btn {
+    margin-top: 10px;
+    background: white;
+    color: #4f46e5;
+    border: 2px solid #4f46e5;
+}
+
+.event .save-btn:hover,
+.event .save-btn.active {
+    background: #ede9fe;
+    color: #4338ca;
+}
+
+.saved-section {
+    background: white;
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 1000px;
+    border-radius: 15px;
+}
+
+#saved-list {
+    list-style: none;
+    padding: 0;
+}
+
+#saved-list li {
+    background: #ede9fe;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    color: #312e81;
+    font-weight: bold;
+}
 
