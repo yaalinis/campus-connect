@@ -232,4 +232,12 @@ html {
         padding: 15px;
     }
 }
+.event .deadline {
+    background-color: #fff7ed;
+    color: #c2410c;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
 
