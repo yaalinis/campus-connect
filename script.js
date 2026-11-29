@@ -139,3 +139,136 @@ if (document.readyState === "loading") {
 } else {
     displaySavedEvents();
 }
+
+// Interactive Event Calendar
+
+const calendarEvents = [
+    {
+        date: "2026-12-10",
+        name: "AI Hackathon",
+        time: "10:00 AM",
+        venue: "Computer Lab"
+    },
+    {
+        date: "2026-12-15",
+        name: "Cultural Fest",
+        time: "9:00 AM",
+        venue: "Auditorium"
+    },
+    {
+        date: "2026-12-21",
+        name: "Python Programming Workshop",
+        time: "11:00 AM",
+        venue: "Seminar Hall"
+    },
+    {
+        date: "2026-12-23",
+        name: "Intercollege Sports Meet",
+        time: "8:00 AM",
+        venue: "College Ground"
+    }
+];
+
+let calendarMonth = 11;
+let calendarYear = 2026;
+
+function renderCalendar() {
+
+    const grid = document.getElementById("calendar-grid");
+
+    if (!grid) return;
+
+    grid.innerHTML = "";
+
+    const months = [
+        "January", "February", "March",
+        "April", "May", "June", "July",
+        "August", "September", "October",
+        "November", "December"
+    ];
+
+    document.getElementById("month-year").textContent =
+        months[calendarMonth] + " " + calendarYear;
+
+    const days = [
+        "Sun", "Mon", "Tue", "Wed",
+        "Thu", "Fri", "Sat"
+    ];
+
+    days.forEach(function(day) {
+        const label = document.createElement("div");
+        label.className = "day-name";
+        label.textContent = day;
+        grid.appendChild(label);
+    });
+
+    const firstDay =
+        new Date(calendarYear, calendarMonth, 1).getDay();
+
+    const totalDays =
+        new Date(calendarYear, calendarMonth + 1, 0).getDate();
+
+    for (let i = 0; i < firstDay; i++) {
+        grid.appendChild(document.createElement("div"));
+    }
+
+    for (let day = 1; day <= totalDays; day++) {
+
+        const date =
+            calendarYear + "-" +
+            String(calendarMonth + 1).padStart(2, "0") + "-" +
+            String(day).padStart(2, "0");
+
+        const event = calendarEvents.find(
+            e => e.date === date
+        );
+
+        const cell = document.createElement(
+            event ? "button" : "div"
+        );
+
+        cell.className = "calendar-day";
+        cell.textContent = day;
+
+        if (event) {
+            cell.classList.add("event-day");
+            cell.onclick = function() {
+                showCalendarEvent(event);
+            };
+        }
+
+        grid.appendChild(cell);
+    }
+}
+
+function showCalendarEvent(event) {
+
+    document.getElementById("calendar-details").innerHTML =
+        "<strong>" + event.name + "</strong><br>" +
+        "📅 Date: " + event.date + "<br>" +
+        "🕒 Time: " + event.time + "<br>" +
+        "📍 Venue: " + event.venue;
+}
+
+function changeMonth(direction) {
+
+    calendarMonth += direction;
+
+    if (calendarMonth > 11) {
+        calendarMonth = 0;
+        calendarYear++;
+    }
+
+    if (calendarMonth < 0) {
+        calendarMonth = 11;
+        calendarYear--;
+    }
+
+    document.getElementById("calendar-details").textContent =
+        "Select a highlighted date to view event details.";
+
+    renderCalendar();
+}
+
+renderCalendar();
+
