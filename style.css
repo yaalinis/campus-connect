@@ -4,26 +4,28 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
     margin: 0;
-    background-color: #f4f5fa;
-    color: #333;
+    font-family: Arial, sans-serif;
+    background: #f5f6fc;
+    color: #1e293b;
 }
 
 header {
-    background: linear-gradient(135deg, #4338ca, #9333ea);
+    background: linear-gradient(135deg, #312e81, #7c3aed);
     color: white;
     text-align: center;
-    padding: 40px;
+    padding: 65px 20px;
 }
 
 header h1 {
-    font-size: 42px;
+    font-size: 45px;
     margin: 0;
+    letter-spacing: 1px;
 }
 
 header p {
-    font-size: 18px;
+    font-size: 19px;
+    color: #e0e7ff;
 }
 
 h2 {
@@ -34,45 +36,84 @@ h2 {
 
 body > p {
     text-align: center;
+    padding: 15px;
+    color: #64748b;
     font-size: 17px;
-    padding: 10px;
+}
+
+#search {
+    padding: 14px !important;
+    border: 2px solid #ddd6fe !important;
+    border-radius: 12px !important;
+    font-size: 16px;
+    outline: none;
+}
+
+#search:focus {
+    border-color: #7c3aed !important;
 }
 
 .event {
-    background-color: white;
-    max-width: 600px;
-    margin: 25px auto;
-    padding: 25px;
-    border-radius: 15px;
-    border-left: 6px solid #6366f1;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s;
+    display: inline-block;
+    vertical-align: top;
+    background: white;
+    width: calc(50% - 50px);
+    margin: 20px 24px;
+    padding: 30px;
+    border-radius: 18px;
+    border-top: 6px solid #6366f1;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
 }
 
 .event:hover {
-    transform: translateY(-5px);
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(79,70,229,0.15);
 }
 
 .event h3 {
     color: #4338ca;
-    font-size: 24px;
+    font-size: 25px;
+    margin-top: 10px;
 }
 
 .event p {
-    color: #555;
-    line-height: 1.6;
+    color: #475569;
+    line-height: 1.7;
 }
 
 button {
-    background-color: #4f46e5;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
     color: white;
     border: none;
-    padding: 12px 25px;
-    border-radius: 8px;
-    cursor: pointer;
+    border-radius: 10px;
     font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
 button:hover {
-    background-color: #312e81;
+    background: #312e81;
+}
+
+footer {
+    margin-top: 40px;
+    padding: 25px;
+    background: #312e81;
+    color: white;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .event {
+        width: 90%;
+        margin: 15px 5%;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
 }
