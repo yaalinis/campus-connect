@@ -312,4 +312,73 @@ function nextCalendarDate(date) {
               .replace(/-/g, "");
 }
 
+// Personalized Event Recommendation System
+
+function recommendEvents() {
+
+    const interest = document.getElementById("interest").value;
+
+    const results = document.getElementById(
+        "recommendation-results"
+    );
+
+    results.innerHTML = "";
+
+    if (interest === "") {
+        results.textContent = "Please select your interest.";
+        return;
+    }
+
+    const recommendations = {
+        technical: [
+            "AI Hackathon",
+            "Python Programming Workshop"
+        ],
+
+        cultural: [
+            "Cultural Fest"
+        ],
+
+        workshop: [
+            "Python Programming Workshop"
+        ],
+
+        sports: [
+            "Intercollege Sports Meet"
+        ]
+    };
+
+    const matchedEvents = calendarEvents.filter(
+        event => recommendations[interest].includes(event.name)
+    );
+
+    matchedEvents.forEach(function(event) {
+
+        const card = document.createElement("div");
+
+        card.className = "recommended-event";
+
+        card.innerHTML = `
+            <span class="match-label">
+                ✓ Matches your interest
+            </span>
+
+            <h3>${event.name}</h3>
+
+            <p>📅 Date: ${event.date}</p>
+
+            <p>🕒 Time: ${event.time}</p>
+
+            <p>📍 Venue: ${event.venue}</p>
+
+            <button onclick="registerEvent('${event.name}')">
+                Register Now
+            </button>
+        `;
+
+        results.appendChild(card);
+    });
+}
+
+
 
