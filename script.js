@@ -36,3 +36,67 @@ function registerEvent(eventName) {
     window.open("https://docs.google.com/forms/d/e/1FAIpQLSfnsJn191r2zaxMLzRdV6iX9tbJ7ZtkdzF_BIzZYJAZA1XYiA/viewform?usp=dialog", "_blank");
 }
 
+let savedEvents = JSON.parse(
+    localStorage.getItem("savedEvents") || "[]"
+);
+
+function saveEvent(eventName, button) {
+
+    if (savedEvents.includes(eventName)) {
+        savedEvents = savedEvents.filter(
+            name => name !== eventName
+        );
+    } else {
+        savedEvents.push(eventName);
+    }
+
+    localStorage.setItem(
+        "savedEvents",
+        JSON.stringify(savedEvents)
+    );
+
+    displaySavedEvents();
+}
+
+function displaySavedEvents() {
+
+    let list = document.getElementById("saved-list");
+
+    list.innerHTML = "";
+
+    if (savedEvents.length === 0) {
+        let item = document.createElement("li");
+        item.textContent = "No saved events yet.";
+        list.appendChild(item);
+    }
+
+    savedEvents.forEach(function(name) {
+        let item = document.createElement("li");
+        item.textContent = name;
+        list.appendChild(item);
+    });
+
+    document.querySelectorAll(".event").forEach(
+        function(event) {
+
+            let name = event.querySelector("h3")
+                            .textContent.trim();
+
+            let button = event.querySelector(".save-btn");
+
+            if (button) {
+                let isSaved = savedEvents.includes(name);
+
+                button.textContent = isSaved
+                    ? "♥ Saved — Remove"
+                    : "♡ Save Event";
+
+                button.classList.toggle("active", isSaved);
+            }
+        }
+    );
+}
+
+displaySavedEvents();
+
+
