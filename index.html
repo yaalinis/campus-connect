@@ -5,93 +5,109 @@
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
-
     <title>CampusConnect</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <header>
-        <h1>CampusConnect</h1>
+    <nav class="navbar">
+        <h2>🎓 CampusConnect</h2>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#events">Events</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <header id="home">
+        <h1>Discover. Participate. Grow.</h1>
         <p>Your Campus. Your Opportunities.</p>
+        <p>Never miss an exciting college event!</p>
     </header>
 
-    <h2>Welcome to CampusConnect!</h2>
+    <h2>Explore Campus Events</h2>
 
-    <p>Discover all upcoming college events,
-       workshops and competitions in one place.</p>
+    <div class="filters">
+        <input type="text" id="search"
+               placeholder="🔍 Search events..."
+               oninput="searchEvents()">
 
-    <div style="text-align:center; padding:20px;">
-
-        <input type="text"
-               id="search"
-               placeholder="Search events..."
-               oninput="searchEvents()"
-               style="padding:12px; width:80%;
-               max-width:350px; border:1px solid #ccc;
-               border-radius:8px;">
-
+        <select id="category" onchange="searchEvents()">
+            <option value="all">All Events</option>
+            <option value="technical">Technical</option>
+            <option value="cultural">Cultural</option>
+            <option value="workshop">Workshops</option>
+            <option value="sports">Sports</option>
+        </select>
     </div>
 
-    <h2>Upcoming Events</h2>
+    <h2 id="events">Upcoming Events</h2>
 
-    <div class="event">
-        <h3>AI Hackathon</h3>
-        <p>Category: Technical</p>
-        <p>Date: 10 December 2026</p>
-        <p>Time: 10:00 AM</p>
-        <p>Venue: Computer Lab</p>
+    <main class="event-grid">
 
-        <button onclick="registerEvent('AI Hackathon')">
-            Register
-        </button>
-    </div>
+        <div class="event" data-category="technical">
+            <div class="event-banner technical">💻</div>
+            <span class="category">Technical</span>
+            <h3>AI Hackathon</h3>
+            <p>📅 Date: 10 December 2026</p>
+            <p>🕒 Time: 10:00 AM</p>
+            <p>📍 Venue: Computer Lab</p>
+            <button onclick="registerEvent('AI Hackathon')">
+                Register Now
+            </button>
+        </div>
 
-    <div class="event">
-        <h3>Cultural Fest</h3>
-        <p>Category: Cultural</p>
-        <p>Date: 15 December 2026</p>
-        <p>Time: 9:00 AM</p>
-        <p>Venue: Auditorium</p>
+        <div class="event" data-category="cultural">
+            <div class="event-banner cultural">🎭</div>
+            <span class="category">Cultural</span>
+            <h3>Cultural Fest</h3>
+            <p>📅 Date: 15 December 2026</p>
+            <p>🕒 Time: 9:00 AM</p>
+            <p>📍 Venue: Auditorium</p>
+            <button onclick="registerEvent('Cultural Fest')">
+                Register Now
+            </button>
+        </div>
 
-        <button onclick="registerEvent('Cultural Fest')">
-            Register
-        </button>
-    </div>
+        <div class="event" data-category="workshop">
+            <div class="event-banner workshop">🐍</div>
+            <span class="category">Workshop</span>
+            <h3>Python Programming Workshop</h3>
+            <p>📅 Date: 21 December 2026</p>
+            <p>🕒 Time: 11:00 AM</p>
+            <p>📍 Venue: Seminar Hall</p>
+            <button onclick="registerEvent('Python Workshop')">
+                Register Now
+            </button>
+        </div>
 
-    <div class="event">
-        <h3>Python Programming Workshop</h3>
-        <p>Category: Technical Workshop</p>
-        <p>Date: 21 December 2026</p>
-        <p>Time: 11:00 AM</p>
-        <p>Venue: Seminar Hall</p>
+        <div class="event" data-category="sports">
+            <div class="event-banner sports">🏆</div>
+            <span class="category">Sports</span>
+            <h3>Intercollege Sports Meet</h3>
+            <p>📅 Date: 23 December 2026</p>
+            <p>🕒 Time: 8:00 AM</p>
+            <p>📍 Venue: College Ground</p>
+            <button onclick="registerEvent('Sports Meet')">
+                Register Now
+            </button>
+        </div>
 
-        <button onclick="registerEvent('Python Workshop')">
-            Register
-        </button>
-    </div>
+    </main>
 
-    <div class="event">
-        <h3>Intercollege Sports Meet</h3>
-        <p>Category: Sports</p>
-        <p>Date: 23 December 2026</p>
-        <p>Time: 8:00 AM</p>
-        <p>Venue: College Ground</p>
+    <p id="no-results" hidden>No matching events found.</p>
 
-        <button onclick="registerEvent('Sports Meet')">
-            Register
-        </button>
-    </div>
+    <section class="about" id="about">
+        <h2>About CampusConnect</h2>
+        <p>CampusConnect is a centralized platform
+           that helps students discover and register
+           for college events, workshops, competitions
+           and other campus opportunities.</p>
+    </section>
 
-    <footer style="text-align:center;
-            background:#312e81;
-            color:white;
-            padding:20px;">
-
+    <footer>
         <p>CampusConnect | College Event Information Hub</p>
-        <p>Designed by Yaalini S.</p>
-
+        <p>Designed and Developed by Yaalini S.</p>
     </footer>
 
     <script src="script.js"></script>
