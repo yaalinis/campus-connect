@@ -16,6 +16,6 @@ function searchEvents() {
 }
 
 function registerEvent(eventName) {
-    alert("You have selected " + eventName +
-          "! Registration is currently a demo.");
+    window.open("https://docs.google.com/forms/d/e/1FAIpQLSfnsJn191r2zaxMLzRdV6iX9tbJ7ZtkdzF_BIzZYJAZA1XYiA/viewform?usp=dialog", "_blank");
 }
+
